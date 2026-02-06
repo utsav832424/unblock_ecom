@@ -10,7 +10,7 @@ function UserPage() {
   const navigate = useNavigate();
   const [token, setToken] = useState<string | null>(null);
 
-  const { connected, publicKey } = useWallet();
+  const { connected, publicKey ,disconnect} = useWallet();
   const { connection } = useConnection();
   const [balance, setBalance] = useState<number | null>(null);
 
@@ -36,6 +36,7 @@ function UserPage() {
       console.log("Logout successful:", response.data);
       localStorage.removeItem("token");
       localStorage.removeItem("user");
+      disconnect()
       navigate("/login",{replace:true});
     } catch (error) {
       console.error("Logout failed:", error);
