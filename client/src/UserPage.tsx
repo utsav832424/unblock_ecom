@@ -36,7 +36,7 @@ function UserPage() {
       console.log("Logout successful:", response.data);
       localStorage.removeItem("token");
       localStorage.removeItem("user");
-      navigate("/login");
+      navigate("/login",{replace:true});
     } catch (error) {
       console.error("Logout failed:", error);
     }
@@ -45,7 +45,6 @@ function UserPage() {
   useEffect(() => {
     getBalance();
     const token = localStorage.getItem("token");
-    console.log(token);
     
     setToken(token);
   }, [connected, publicKey]);
